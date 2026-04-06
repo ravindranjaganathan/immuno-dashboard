@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immunodeficiency Dashboard - Dr RAVINDRAN JAGANATHAN</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Ultra Light Theme Colors */
+            --bg-color: #fafczf;
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --text-dark: #1e293b;
+            --text-normal: #334155;
+            --text-light: #64748b;
+            --accent-blue: #0ea5e9;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-teal: #14b8a6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-normal);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar Design */
+        .sidebar {
+            width: 300px;
+            min-width: 300px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            z-index: 10;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .author-tag {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-blue);
+            font-size: 2.2rem;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            padding: 14px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            color: var(--text-normal);
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--accent-blue);
+        }
+
+        .nav-item.active {
+            background: #e0f2fe;
+            color: #0284c7;
+            font-weight: 600;
+            border: 1px solid #bae6fd;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 2.5rem 3rem;
+            overflow: auto; /* allows both vertical and horizontal sideways scrolling */
+            position: relative;
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: var(--text-light);
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            min-width: 900px; /* Forces sideways scrolling instead of aggressive wrapping */
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lists and Typography */
+        ul {
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Cards Layout */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-body {
+            color: var(--text-normal);
+            font-size: 1rem;
+            line-height: 1.6;
+            /* Fully expanded natively - no restrictions, no hidden elements */
+            overflow: visible; 
+            padding-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f1f5f9;
+            color: var(--text-normal);
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-right: 8px;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #b45309;
+        }
+
+        /* Specific colors for categories */
+        .color-b { background: #e0f2fe; color: var(--accent-blue); border: 1px solid #bae6fd; }
+        .color-t { background: #dcfce7; color: var(--accent-green); border: 1px solid #bbf7d0; }
+        .color-c { background: #f3e8ff; color: var(--accent-purple); border: 1px solid #e9d5ff; }
+        .color-p { background: #ffedd5; color: var(--accent-orange); border: 1px solid #fed7aa; }
+        .color-s { background: #ccfbf1; color: var(--accent-teal); border: 1px solid #99f6e4; }
+
+        /* Summary Stats Cards */
+        .stats-container {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-dark);
+        }
+
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .overview-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); padding: 1.5rem; box-shadow: none; }
+            .nav-items { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .main-content { padding: 1.5rem; }
+            .grid-cards { grid-template-columns: 1fr; }
+            .stats-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-virus"></i>
+            <span>Immunodeficiency</span>
+        </div>
+        <div class="author-tag">Dr RAVINDRAN JAGANATHAN</div>
+        <div class="nav-items" id="navContainer">
+            <div class="nav-item active" data-target="overview">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </div>
+            <div class="nav-item" data-target="b-cell">
+                <i class="fa-solid fa-b"></i> Humoral (B-Cell)
+            </div>
+            <div class="nav-item" data-target="t-cell">
+                <i class="fa-solid fa-t"></i> Cellular (T-Cell)
+            </div>
+            <div class="nav-item" data-target="combined">
+                <i class="fa-solid fa-layer-group"></i> Combined (B & T)
+            </div>
+            <div class="nav-item" data-target="phagocytic">
+                <i class="fa-solid fa-bacteria"></i> Phagocytosis & Non-Specific
+            </div>
+            <div class="nav-item" data-target="secondary">
+                <i class="fa-solid fa-virus-slash"></i> Secondary ID
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <div class="header">
+            <h1 id="pageTitle">Overview & Basics</h1>
+            <p id="pageDesc">Introduction to Immunodeficiency and Patient Symptoms</p>
+        </div>
+
+        <!-- SECTION: OVERVIEW -->
+        <div class="section active" id="overview">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-dna"></i></div>
+                    <div class="stat-info">
+                        <h3>1: 10,000</h3>
+                        <p>Prevalence of Primary (Congenital) ID</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--accent-red)"><i class="fa-solid fa-users-slash"></i></div>
+                    <div class="stat-info">
+                        <h3>Secondary ID</h3>
+                        <p>Acquired IDs are far more common</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-text">
+                <h3 style="margin-bottom: 15px; color: var(--text-dark); font-family: 'Outfit';">What is Immunodeficiency?</h3>
+                <p>Immunodeficiency represents a diverse spectrum of illnesses characterized by the failure or absence of elements of the immune system. This includes defects in <strong>lymphocytes (T and B cells)</strong>, <strong>phagocytes</strong>, and the <strong>complement system</strong>.</p>
+                <br>
+                <p>These disorders can be broadly classified into two major categories:</p>
+                <ul>
+                    <li><strong>Primary Immunodeficiency (PID):</strong> Congenital and genetic in nature. These represent intrinsic defects in the cells of the immune system. Most of these diseases are inherited recessive disorders and many are X-linked (affecting Males predominantly). They manifest as recurrent or overwhelming infections in early childhood. Examples include specific ID (B/T cell abnormalities) and non-specific ID (complement, phagocytosis abnormalities). Innate immunity deficiencies are rare.</li>
+                    <li><strong>Secondary Immunodeficiency (SID):</strong> Acquired loss of immune function post-birth. This is significantly more common than PID. They are caused by exposure to immunosuppressive drugs (steroids, Cyclosporin A, cytotoxic drugs) or biological agents (like HIV).</li>
+                </ul>
+            </div>
+
+            <div class="grid-cards" style="grid-template-columns: 1fr;">
+                <div class="card">
+                    <div class="card-header" style="margin-bottom: 0;">
+                        <div class="card-icon" style="color: var(--accent-orange); background: #ffedd5; border: 1px solid #fed7aa;"><i class="fa-solid fa-thermometer-high"></i></div>
+                        <div class="card-title">Clinical Hallmarks & Symptoms</div>
+                    </div>
+                    <div class="card-body">
+                        <p>Patients presenting with immunodeficiency typically exhibit recurring, severe, or unusually persistent infections. Key symptoms include:</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                            <div>
+                                <ul>
+                                    <li><strong>Constitutional:</strong> Fever and chills, loss of appetite, and weight loss.</li>
+                                    <li><strong>Pediatric:</strong> Failure to thrive in infants and young children, delayed growth.</li>
+                                    <li><strong>Organ specific:</strong> Enlargement of the spleen and liver causing noticeable abdominal pain.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul>
+                                    <li><strong>Gastrointestinal:</strong> Chronic diarrhea and persistent malabsorption.</li>
+                                    <li><strong>Respiratory:</strong> Recurrent pneumonia, bronchitis, and sinusitis.</li>
+                                    <li><strong>Infectious:</strong> Overwhelming bacterial, protozoal, and yeast infections (e.g., thrush).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: HUMORAL (B-CELL) -->
+        <div class="section" id="b-cell">
+            <div class="overview-text">
+                <strong>Humoral Immunity Deficiency Overview:</strong> Constitutes 50-60% of primary immunodeficiencies. Caused by a block in the differentiation & development of B cells, or reduced function of Th cells. Results in absent/reduced Ig levels and peripheral B cells. Features include increased susceptibility to bacteria, enterovirus, and intestine parasites. Patients exhibit delayed growth, increased incidence of autoimmune diseases, and malignant tumors.
+            </div>
+
+            <div class="grid-cards">
+                <!-- XLA -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-b"><i class="fa-solid fa-vial"></i></div>
+                        <div class="card-title">X-Linked Agammaglobulinemia (XLA)</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Bruton's Disease</span><span class="badge">X-Linked (Males)</span>
+                        <p><strong>Pathogenesis:</strong> Mutation in the Bruton's tyrosine kinase (<span class="highlight">BTK</span>) gene located on the X chromosome (19 exons over 37 kb DNA). Pre-B cells critically fail to develop into mature B cells due to failed BCR signaling block.</p>
+                        <p><strong>Immunology:</strong> Absolute absence of mature B cells and severely reduced Igs of all types. CD19+ and CD20+ B-cells are absent. CMI (T-cells) is completely normal.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Clinical Features:</strong> "LITTLE BOYS WITH BIG INFECTIONS". Symptoms emerge at 6-9 months of age after maternal IgG is lost. Sites of infection include mucous membranes, ear (Otitis Media), lungs (Pneumonia), sinuses (Sinusitis), blood, skin, eyes, gut, and meninges. Susceptible to pyogenic bacteria: pneumococci, streptococci, meningococci, Pseudomonas & H influenzae.<br>
+                            <strong>Tissue Findings:</strong> Tonsils & adenoids are completely atrophic. Lymph node biopsy reveals depletion of bursa-dependent areas. Plasma cells and germinal centers are completely absent even after antigenic stimulation (No Ab formation).<br>
+                            <strong>Secondary Issues:</strong> Also seen joint problems, kidney problems, neutropenia, and malignancy in older patients. Delayed hypersensitivity of tuberculin & contact dermatitis types is intact. <em>Live microbial vaccines should NOT be given to children.</em><br>
+                            <strong>Treatment:</strong> Intravenous Immunoglobulin (IVIG) - 300mg/kg in 3 doses, followed by monthly 100mg/kg injection. Whole plasma infusion.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selective IgA -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-b"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="card-title">Selective IgA Deficiency</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Most Common PID (0.2%)</span><span class="badge">HLA-A2/B8 linked</span>
+                        <p><strong>Pathogenesis:</strong> Failure in terminal differentiation of B cells into IgA-producing plasma cells due to intrinsic B cell defect or abnormal T-cell help (TGF-B, IL-5) or B cell responses to these cytokines.</p>
+                        <p><strong>Immunology:</strong> Serum IgA &lt; 5mg/dl but normal IgM and IgG levels.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Clinical Features:</strong> Affects 1% of all patients with recurrent infection. Often asymptomatic. Symptomatic patients present with recurrent infections of respiratory system, lungs, sinuses, alimentary canal, and urogenital tract. Highly associated with atopic disorders and giardiasis.<br>
+                            <span class="highlight">Pearl:</span> High risk of severe anaphylaxis during blood transfusions because patients may form anti-IgA antibodies against the infused donor IgA.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CVID -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-b"><i class="fa-solid fa-users"></i></div>
+                        <div class="card-title">Common Variable Immunodeficiency</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Late Onset (15-35 yrs)</span>
+                        <p><strong>Pathogenesis:</strong> B cells are present in exactly normal numbers in circulation, but they are defective in their ability to dynamically differentiate into plasma cells and secrete Ig. Characterized by increased suppressor T cell and diminished helper T cell activity.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> Total Ig &lt; 300 mg/100ml. IgG specifically &lt; 250 mg/100ml.<br>
+                            <strong>Clinical Features:</strong> Equal sex distribution. Recurrent pyogenic infections, high incidence of autoimmune diseases. Severe GI issues including systemic malabsorption and Giardiasis are common.<br>
+                            <span class="highlight">Pearl:</span> Associated with a significantly increased risk of lymphoma and bronchiectasis.<br>
+                            <strong>Treatment:</strong> Lifelong gammaglobulin preparations (I.M or I.V).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyper IgM -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-b"><i class="fa-solid fa-up-long"></i></div>
+                        <div class="card-title">Hyper-IgM Syndrome</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">X-Linked Recessive (Boys)</span>
+                        <p><strong>Pathogenesis:</strong> Absence of the T-cell effector molecule <span class="highlight">CD40 Ligand (CD154)</span>. Helper T-cells cannot bind to CD40 on B-cells, which fails to stimulate B cells and strictly prevents them from undergoing antibody class switching.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> Markedly elevated or normal IgM levels (10 mg/ml) with an absolute decrease/absence of IgG, IgA, and IgE.<br>
+                            <strong>Clinical Features:</strong> Recurrent respiratory, middle ear, and sinus infections. Increased frequency of autoimmune processes. Sometimes seen in congenital rubella cases.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transcobalamin II Deficiency -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-b"><i class="fa-solid fa-capsules"></i></div>
+                        <div class="card-title">Transcobalamin II Deficiency</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Autosomal Recessive</span>
+                        <p><strong>Pathogenesis:</strong> Rare autosomal recessive inherited disorder causing systemic defects in both humoral immunity and metabolic pathways.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> Depleted plasma cells, diminished overall immunoglobulin levels, and significantly impaired phagocytosis.<br>
+                            <strong>Clinical Features:</strong> Patients show severe metabolic effects of Vitamin B12 deficiency, most notably Megaloblastic anaemia and intestinal villous atrophy.<br>
+                            <strong>Treatment:</strong> Heavy supplementation with Vitamin B12.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: CELLULAR (T-CELL) -->
+        <div class="section" id="t-cell">
+            <div class="overview-text">
+                <strong>Cellular Immunity Deficiency Overview:</strong> Constitutes 5-10% of PID. Because B and T cell immune systems are interdependent, T-cell defects often cause secondary Ig deficiencies and cytotoxic disorders. Features include increased susceptibility to intracellular microbes, delayed systemic growth, increased incidence of malignant tumours, reduced numbers of peripheral blood B cells, and death at an early age.
+            </div>
+
+            <div class="grid-cards">
+                <!-- DiGeorge -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-t"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div class="card-title">DiGeorge / Arch Syndrome</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Thymic Hypoplasia</span><span class="badge">22q11 Deletion</span>
+                        <p><strong>Pathogenesis:</strong> Developmental defect of the 3rd and 4th pharyngeal pouches due to gene deletions in the DiGeorge chromosomal region at 22q11, or intrauterine infection. Leads to partial or complete aplasia/hypoplasia of the thymus and parathyroid glands.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Features:</strong> Occurs equally in males and females. Complex physical malformations: infants manifest low-set ears, fish-shaped mouth, midline facial clefts, a small receding mandible, hypertelorism, notched ear pinnae, antimongoloid slant.<br>
+                            <strong>Triad Hallmarks:</strong> Congenital heart disorder, Cleft palate, Hypocalcemia resulting in tetany.<br>
+                            <strong>Clinical Course:</strong> Recurrent infections begin very soon after birth. T-cell deficiency primarily disrupts Cell-Mediated Immunity. In partial aplasia, T-cell function may astonishingly improve spontaneously.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chronic Mucocutaneous Candidiasis -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-t"><i class="fa-solid fa-disease"></i></div>
+                        <div class="card-title">Chronic Mucocutaneous Candidiasis</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Defective CMI to Candida</span><span class="badge">STAT1/AIRE genes</span>
+                        <p><strong>Pathogenesis:</strong> Highly specific, abnormal immunological T-cell response perfectly tailored against <em>Candida albicans</em>. Delayed hypersensitivity to candida antigens is entirely absent. Intracellular killing of candida is biologically defective. Often tied to IL-17 pathway defects.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Features:</strong> Severe, persistent, non-invasive chronic candidiasis strongly affecting mucosa, skin, and nails.<br>
+                            <span class="highlight">Key feature:</span> Patients absolutely do NOT show an increased susceptibility to any other bacterial, fungal, or viral infections!<br>
+                            <strong>Treatment:</strong> Transfer factor therapy administered along with Amphotericin B.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PNP -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-t"><i class="fa-solid fa-brain"></i></div>
+                        <div class="card-title">Purine Nucleoside Phosphorylase Deficiency</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Autosomal Recessive</span><span class="badge">PNP Enzyme</span>
+                        <p><strong>Pathogenesis:</strong> Enzyme PNP is critically involved in the sequential degradation of purines to hypoxanthine and uric acid. Inherited deficiency systematically causes accumulation of toxic purine metabolites (especially dGTP) which is disproportionately lethal to T-cells.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> Extremely decreased cell-mediated immunity.<br>
+                            <strong>Features:</strong> Recurrent or chronic pneumonia, diarrhea, and candidiasis. Prominent systemic issues include hypoplastic anaemia and devastating neurological abnormalities (developmental delay, ataxia).<br>
+                            <strong>Diagnosis:</strong> Unmistakably confirmed by an abnormally low serum uric acid test.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biotin & NK Cell -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-t"><i class="fa-solid fa-microscope"></i></div>
+                        <div class="card-title">Other Rare Cellular Deficiencies</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">NK / Biotin / Idiopathic CD4</span>
+                        <p><strong>Biotin-dependent multiple carboxylase deficiency:</strong> Inherited deficiency of biotinidase leading to impaired biotin metabolism. Ruins T & B cell function. Features: Dermatitis, alopecia, severe seizures.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>NK Cell Deficiency:</strong> Inherited/acquired deficiency or dysfunction of Natural Killer cells leading to utterly impaired immune surveillance. Features: Recurrent severe viral infections (especially Herpesviruses) and massively increased risk of malignancy.<br><br>
+                            <strong>Idiopathic CD4 Lymphopenia:</strong> Unknown etiology causing severe deficiency or dysfunction of CD4 T cells. Features: Recurrent bacterial, fungal, and viral infections identical to AIDS but without a biological viral agent.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: COMBINED (B & T) -->
+        <div class="section" id="combined">
+            <div class="overview-text">
+                Combined immunodeficiencies represent the most extreme and typically most severe class of conditions, causing severe impairment to both humoral (B-cell) and cellular (T-cell) immune foundations.
+            </div>
+            
+            <div class="grid-cards">
+                <!-- SCID -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-c"><i class="fa-solid fa-shield-cat"></i></div>
+                        <div class="card-title">Severe Combined Immunodeficiency (SCID)</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">"Bubble Boy Disease"</span><span class="badge">Lethal (6-12 months)</span>
+                        <p><strong>Pathogenesis:</strong> Extreme multi-pathway impairment of adaptive immunity. Variants include an Autosomal Recessive form (Adenosine Deaminase / ADA deficiency) and an X-Linked Primary Lymphopenic ID variant (<span class="highlight">IL-2R γ-chain defect</span>), the most common form, terminating signaling by IL-2, IL-4, IL-7, IL-9 & IL-15. Other causes: Tyrosine kinase ZAP-70 defect, Recombinase RAG-1 & 2 deficiency.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> The thymus operates as either completely undeveloped or extremely poorly developed. Decreased number of lymphocytes. A small number of T-cells exist but hopelessly fail to respond to antigens & experimental mitogens. Marked CD8+ T-cell block.<br>
+                            <strong>Features:</strong> Paucity of lymphoid tissue. Total failure to thrive. Onset in the immediate neonatal period. Highly opportunistic infections, chronic rashes, chronic diarrhea, and non-stop thrush.<br>
+                            <strong>Critical Warning:</strong> Immunity is so abysmal that live attenuated vaccines are absolutely NOT tolerated; they immediately mutate and produce active diseases.<br>
+                            <strong>Treatment:</strong> Historically managed by complete isolation into sterile plastic germ-free bubble environments (e.g. David Vetter). Now actively treated by advanced targeted gene therapy.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wiskott-Aldrich -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-c"><i class="fa-solid fa-water"></i></div>
+                        <div class="card-title">Wiskott-Aldrich Syndrome (WAS)</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">X-Linked (Xp11 locus)</span><span class="badge">Sialophorin Defect</span>
+                        <p><strong>Pathogenesis:</strong> Defective CD43 protein gene mutation occurring on the short arm of the X chromosome. The gene encodes a vital glycoprotein called Sialophorin (WASp gene). This cripples normal regulation of the actin cytoskeleton and severely disrupts cell signaling.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> Cell Mediated Immunity undergoes terrible progressive deterioration matching the patient's age. The specific humoral defect manifests as the absolute clinical inability to respond to polysaccharide capsule antigens. Serum IgM levels are very low, while IgG & IgA levels remain normal or uniquely elevated.<br>
+                            <strong>Features:</strong> Captured completely by the <span class="highlight">WATER mnemonic:</span> <strong>W</strong>iskott-<strong>A</strong>ldrich, <strong>T</strong>hrombocytopenia (small platelets causing purpura), <strong>E</strong>czema, and <strong>R</strong>ecurrent pyogenic infections.<br>
+                            <strong>Treatment:</strong> Bone Marrow Transplant (BMT) & extensive transfer factor therapy.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ataxia-Telangiectasia -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-c"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="card-title">Ataxia-Telangiectasia</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">ATM Gene Defect</span><span class="badge">Chr. 11</span>
+                        <p><strong>Pathogenesis:</strong> An advanced systemic disease responsible for DNA repair. Caused by a genetic mutation on Chromosome 11. The ATM gene, which encodes Atm protein kinase, strictly fails to engage in DNA double-strand break repair.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Features:</strong> Earliest signs display staggering cerebellar ataxia (gait abnormalities) and choreoathetosis movements noticed in infancy. Telangiectasia (spider angiomas) prominently involves the conjunctiva & face, appearing exactly at 5 or 6 years of age. Also manifests massive ovarian dysgenesis and terrifyingly increased baseline cancer risk.<br>
+                            <strong>Immunology:</strong> Devastatingly limits circulating levels via absolute IgA, IgE, and IgG2 deficiency. T-cell function operates as variably depressed, harming DTH & graft rejection mechanics.<br>
+                            <span class="highlight">Pearl:</span> Uniquely presents with bizarrely elevated Alpha-fetoprotein (AFP) levels.<br>
+                            <strong>Treatment:</strong> Transfer factor therapy & experimental fetal thymus transplants.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nezelof and Others-->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-c"><i class="fa-solid fa-vials"></i></div>
+                        <div class="card-title">Nezelof Syndrome & Rare CIDs</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Leaky SCID</span><span class="badge">Misc CIDs</span>
+                        <p><strong>Nezelof Syndrome:</strong> Cellular immunodeficiency with abnormal immunoglobulin. Depressed CMI. Antigenic stimuli inexplicably fail to ever induce antibody formation, despite having potentially completely normal, decreased, or elevated levels of Ig. Pathology: Thymic dysplasia occurs alongside massive lymphoid depletion, but abundant non-functional plasma cells still exist natively in the spleen, LN, and intestines. Features: Fungal, bacterial, viral & protozoal diseases with strong hemolytic anaemia.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Other Mentioned Combined Deficiencies:</strong> Contains deep spectrum disorders featuring hypomorphic mutations affecting T and B systems. 
+                            <ul>
+                                <li><strong>Omenn Syndrome</strong></li>
+                                <li><strong>Bare Lymphocyte Syndrome</strong></li>
+                                <li><strong>Duncan’s Syndrome</strong></li>
+                                <li><strong>Reticular Dysgenesis</strong></li>
+                                <li><strong>Nijmegen Breakage Syndrome</strong></li>
+                                <li><strong>Immunodeficiency with short-limbed dwarfism / cartilage hair hypoplasia</strong></li>
+                                <li><strong>Immunodeficiency with thymoma (Good's syndrome)</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PHAGOCYTIC -->
+        <div class="section" id="phagocytic">
+             <div class="overview-text">
+                <strong>Disorders of Non-Specific Immunity:</strong> Anomalies within innate physical combat operations. Includes sweeping disorders of Phagocytosis natively mapping to Chronic granulomatous disease, Myeloperoxidase deficiency, Chediak-Higashi syndrome, Leucocyte G6PD deficiency, Job syndrome (Tuftsin deficiency), Lazy leucocyte syndrome, Hyper-IgE syndrome, Actin-binding protein deficiency, and Shwachman's disease. Also includes general Complement component/inhibitor deficiencies.
+            </div>
+
+            <div class="grid-cards">
+                <!-- CGD -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-p"><i class="fa-solid fa-bacterium"></i></div>
+                        <div class="card-title">Chronic Granulomatous Disease</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Phagocyte Defect</span><span class="badge">Mutation in NADPH</span>
+                        <p><strong>Pathogenesis:</strong> 70% X-linked congenital defect, sometimes autosomal recessive format. Unlocks a crippling defect in the biological generation of critical oxidative radicals. These specific biochemical radicals are absolutely needed by frontline phagocytic cells to execute and structurally kill phagocytosed bacteria and foreign pathogens inside the cell barrier.</p>
+                        <div class="details" style="margin-top: 10px;">
+                            <br>
+                            <strong>Immunology:</strong> The damage goes beyond free radical failure: affected mononuclear cells suffer internal structural defects rendering them totally incapable of functioning actively as Antigen-Presenting Cells (APCs). Therefore, both the processing and upstream systemic presentation of structural antigens are radically suppressed.<br>
+                            <strong>Features:</strong> Constant, recurrent severe infection with classically low-grade pathogens, immediately starting very early in life. Progress is aggressive and outcome often universally fatal if unmanaged.<br>
+                            <strong>Diagnostics:</strong> Confirmed decisively by a positive pathological NBT (Nitroblue Tetrazolium) clinical test.<br>
+                            <strong>Treatment:</strong> Systemic heavy-handed Interferon gamma biological intervention.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: SECONDARY ID -->
+        <div class="section" id="secondary">
+            <div class="overview-text">
+                <strong>Secondary Immunodeficiency (SID)</strong> denotes an aggressively acquired loss of native immune functioning definitively occurring post-birth. SID stands apart from Primary Immunodeficiency structurally; it is not strictly genetic but rather directly shaped by environmental factors, targeted disease attacks, biological agents, or powerful medical immunosuppressants. It ranks globally as far more universally common.
+            </div>
+
+            <div class="grid-cards" style="grid-template-columns: 1fr;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-s"><i class="fa-solid fa-virus"></i></div>
+                        <div class="card-title">Infectious Causes (e.g., HIV/AIDS)</div>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Biological Agents:</strong> The most brutally significant global secondary immunodeficiency phenomenon is Acquired Immunodeficiency Syndrome (AIDS), driven systematically by the Human Immunodeficiency Virus (HIV). </p><br>
+                        <ul>
+                            <li><strong>Mechanism:</strong> The HIV virion specifically and maliciously targets CD4+ T-helper cells, macrophages, and dendritic networks. The relentless progressive viral replication structurally annihilates the host's CD4+ population levels downward to zero.</li>
+                            <li><strong>Consequence:</strong> Experiencing the complete functional loss of integrated T-helper signaling architecture immediately causes total systemic collapse of both the cellular and humoral arms of the active immune system. It viciously abandons the host to lethal opportunistic fungal/bacterial infections (e.g., Pneumocystis jirovecii pneumonia, systemic Cytomegalovirus) and uncommon uncontrolled malignancies (e.g., Kaposi's sarcoma, high-grade lymphomas).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-s"><i class="fa-solid fa-pills"></i></div>
+                        <div class="card-title">Iatrogenic & Drug-Induced Causes</div>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Immunosuppressive Therapy:</strong> High-powered modern medical interventions directed toward autoimmune pathology treatments, rampant cancer metastasis, and aggressive solid organ transplant survival deliberately (or collaterally) poison baseline immune protective pathways globally.</p><br>
+                        <ul>
+                            <li><strong>Corticosteroids:</strong> High-dose, long-term administration immediately enforces mass apoptosis specifically upon circulatory lymphocytes. It fundamentally disrupts tightly-controlled systemic cytokine broadcasting networks, and severely depresses standard macrophage and granular neutrophil phagocytic execution mechanics permanently.</li>
+                            <li><strong>Cytotoxic Drugs / Chemotherapy:</strong> Advanced chemical cocktails designed specifically to physically destroy hyper-rapidly dividing cancer cell geometry simultaneously poison baseline rapid-response haemopoietic stem cellular development. This brutally inflicts profound and enduring systemic neutropenia and paralyzing lymphopenia on the patient.</li>
+                            <li><strong>Cyclosporin A & Tacrolimus:</strong> Immunosuppressants heavily utilized primarily in post-transplant regimens; they structurally target and perfectly block calcineurin enzymes within the cell, completely preventing deep transcriptional activation of internal T-cells and starving IL-2 biological production capabilities.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon color-s"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div class="card-title">Systemic & Environmental Factors</div>
+                    </div>
+                    <div class="card-body">
+                        <p>Severe degradation of biological environments inevitably shapes baseline immune functional viability across entire human populations:</p><br>
+                        <ul>
+                            <li><strong>Severe Malnutrition:</strong> Historically acts as the single primary leading cause of fatal secondary ID globally. Total protein-calorie malnutrition radically starves baseline pathways, heavily impairing proper T-cell physical maturation and fundamentally shutting off critical secretory IgA organic production. Massive micronutrient starvation (Zinc, core Vitamin A, dense Vitamin C) completely prevents cellular division cycles and guarantees massive breaches of primary epithelial physical barriers.</li>
+                            <li><strong>Protein-Losing Enteropathies & Nephrotic Syndrome:</strong> The pathological, unstoppable massive draining loss of bodily immunoglobulins (specifically precious IgG antibodies) physically escaping through malfunctioning intestinal lining tissue or shattered kidney structures violently depletes patient serum availability. This leaves the host system entirely indefensible against lethal encapsulated bacterial waves.</li>
+                            <li><strong>Systemic Aging (Immunosenescence):</strong> Gradual organic physiological deterioration intrinsically limits maximum immune efficiency. Physically defined by profound natural thymic morphological involution, sharply decreased organic production pools of fresh naive T-cells, and heavily diminished responsive architecture rendering modern biological vaccines entirely ineffective.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Navigation Logic
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const titles = {
+            'overview': { title: 'Overview & Basics', desc: 'Introduction to Immunodeficiency and Patient Symptoms' },
+            'b-cell': { title: 'Humoral (B-Cell) Immunodeficiency', desc: 'Disorders primarily affecting B-cells and antibody production' },
+            't-cell': { title: 'Cellular (T-Cell) Immunodeficiency', desc: 'Disorders primarily affecting T-cells and cell-mediated immunity' },
+            'combined': { title: 'Combined Immunodeficiency', desc: 'Severe genetic disorders affecting both T-cells and B-cells' },
+            'phagocytic': { title: 'Phagocytosis & Non-Specific', desc: 'Defects in innate immunity and phagosome oxidative capability' },
+            'secondary': { title: 'Secondary Immunodeficiency', desc: 'Acquired loss of immune function through external factors and disease' }
+        };
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active from all nav items
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+
+                // Hide all sections
+                sections.forEach(sec => sec.classList.remove('active'));
+
+                // Show target section
+                const target = item.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+
+                // Update Header
+                document.getElementById('pageTitle').innerText = titles[target].title;
+                document.getElementById('pageDesc').innerText = titles[target].desc;
+            });
+        });
+    </script>
+</body>
+</html>
